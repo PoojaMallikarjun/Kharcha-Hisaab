@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, FileText, Loader2, PiggyBank, Plus, Receipt, X } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, FileText, Loader2, PiggyBank, Plus, Receipt, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { categoryOf } from '../lib/categories'
 import { formatDate, formatINR, monthLabel, plural } from '../lib/format'
@@ -8,7 +8,7 @@ import { CategoryIcon } from './CategoryIcon'
 import { useImporter } from './Importer'
 import { ACCEPT } from './Landing'
 import { TransactionList } from './TransactionList'
-import { Button, Card, CardHeader, cx } from './ui'
+import { Button, Card, CardHeader, Select, cx } from './ui'
 
 export function Dashboard() {
   const { txns, files, removeFile } = useStore()
@@ -83,14 +83,16 @@ export function Dashboard() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <select
+          <Select
             value={activePeriod}
             onChange={(e) => {
               setPeriod(e.target.value)
               setCategory(null)
             }}
             aria-label="Period"
-            className="h-10 rounded-xl border border-line bg-surface px-3 text-sm font-medium shadow-card"
+            icon={<CalendarDays size={16} />}
+            className="shadow-card"
+            wrapperClassName="min-w-40"
           >
             <option value="all">All time</option>
             {months.map((m) => (
@@ -98,7 +100,7 @@ export function Dashboard() {
                 {monthLabel(m)}
               </option>
             ))}
-          </select>
+          </Select>
           <Button variant="primary" onClick={() => input.current?.click()} disabled={!!busy}>
             {busy ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
             {busy ? 'Importing…' : 'Add statement'}

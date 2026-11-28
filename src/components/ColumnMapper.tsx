@@ -4,7 +4,7 @@ import { formatDate, formatINR, plural } from '../lib/format'
 import type { Detection } from '../lib/parse/table'
 import { tableToTxns } from '../lib/parse/table'
 import type { ColumnMapping, ColumnRole, DateOrder } from '../lib/types'
-import { Button, Modal, Segmented, cx } from './ui'
+import { Button, Modal, Segmented, Select, cx } from './ui'
 
 const ROLE_LABELS: Record<ColumnRole, string> = {
   date: 'Date',
@@ -78,10 +78,11 @@ export function ColumnMapper({
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           <label className="flex items-center gap-2">
             <span className="text-muted">Header row</span>
-            <select
+            <Select
+              size="sm"
               value={m.headerRow}
               onChange={(e) => setM({ ...m, headerRow: +e.target.value })}
-              className="h-9 rounded-lg border border-line bg-surface px-2"
+              wrapperClassName="max-w-72"
             >
               <option value={-1}>No header</option>
               {rows.slice(0, 40).map((r, i) => (
@@ -89,7 +90,7 @@ export function ColumnMapper({
                   Row {i + 1}: {r.filter(Boolean).join(' · ').slice(0, 50) || '(empty)'}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <div className="flex items-center gap-2">
             <span className="text-muted">Dates are</span>
@@ -118,13 +119,15 @@ export function ColumnMapper({
               <tr className="bg-surface-2">
                 {m.roles.map((role, i) => (
                   <th key={i} className="border-b border-line p-2 text-left font-normal">
-                    <select
+                    <Select
+                      size="sm"
+                      wrapperClassName="w-full"
                       aria-label={`Column ${i + 1}`}
                       value={role}
                       onChange={(e) => setRole(i, e.target.value as ColumnRole)}
                       className={cx(
-                        'h-9 w-full min-w-36 rounded-lg border px-2 text-sm font-medium',
-                        role === 'ignore' ? 'border-line bg-surface text-muted' : 'border-accent/40 bg-accent-soft text-accent',
+                        'min-w-40',
+                        role === 'ignore' ? '!text-muted' : '!border-accent/40 !bg-accent-soft !text-accent',
                       )}
                     >
                       {(Object.keys(ROLE_LABELS) as ColumnRole[]).map((r) => (
@@ -132,7 +135,7 @@ export function ColumnMapper({
                           {ROLE_LABELS[r]}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </th>
                 ))}
               </tr>

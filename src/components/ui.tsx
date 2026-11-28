@@ -1,5 +1,5 @@
-import { X } from 'lucide-react'
-import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { ChevronDown, X } from 'lucide-react'
+import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 export { cx }
@@ -131,5 +131,31 @@ export function Segmented<T extends string>({
         </button>
       ))}
     </div>
+  )
+}
+
+/** Native <select> (keeps keyboard and mobile pickers) with our own chevron, so spacing matches buttons. */
+export function Select({
+  icon,
+  size = 'md',
+  className,
+  wrapperClassName,
+  ...props
+}: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> & { icon?: ReactNode; size?: 'sm' | 'md'; wrapperClassName?: string }) {
+  return (
+    <span className={cx('relative inline-flex items-center', wrapperClassName)}>
+      {icon && <span className="pointer-events-none absolute left-3 flex text-muted">{icon}</span>}
+      <select
+        {...props}
+        className={cx(
+          'w-full appearance-none truncate rounded-xl border border-line bg-surface pr-9 text-sm font-medium text-ink outline-none transition cursor-pointer',
+          'hover:bg-surface-2 focus:border-accent focus:ring-4 focus:ring-[var(--ring)] focus-visible:outline-none',
+          size === 'md' ? 'h-10' : 'h-9 rounded-lg',
+          icon ? 'pl-9' : 'pl-3',
+          className,
+        )}
+      />
+      <ChevronDown size={16} className="pointer-events-none absolute right-3 text-muted" />
+    </span>
   )
 }
