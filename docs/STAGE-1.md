@@ -2,7 +2,7 @@
 
 Stage 1 lets anyone upload Indian bank statements and see their spending, sorted into categories, without signing up. Everything runs in the browser: no statement, password or amount is sent to a server.
 
-- **Status:** complete, deployed at https://kharcha-tau-one.vercel.app
+- **Status:** complete, deployed at https://kharcha-hisaab.vercel.app
 - **Next stage:** optional sign-in to keep history (see [What comes next](#what-comes-next))
 
 ---
