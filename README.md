@@ -12,8 +12,10 @@ Full feature guide for this stage: **[docs/STAGE-1.md](docs/STAGE-1.md)**.
 npm install
 npm run dev      # http://localhost:5173
 npm test         # parser and categoriser tests
-npm run build    # static site in dist/, deployable free to Cloudflare Pages or Vercel
+npm run build    # static site in dist/
 ```
+
+Pushing to `main` deploys to https://kharcha-hisaab.vercel.app automatically.
 
 ## What it reads
 

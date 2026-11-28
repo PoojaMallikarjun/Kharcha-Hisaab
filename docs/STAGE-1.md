@@ -37,11 +37,13 @@ npm run build     # production build into dist/
 npm run preview   # serve the production build at http://localhost:4173
 ```
 
-The build is a static site and needs no server or database. It's hosted on Vercel's free plan (`vercel.json` sets the build, asset caching and security headers). To publish a new version:
+The build is a static site and needs no server or database. It's hosted on Vercel's free plan (`vercel.json` sets the build, asset caching and security headers).
 
-```sh
-npx vercel deploy --prod
-```
+The GitHub repo is connected to Vercel:
+
+- **Push to `main`:** deploys to production at https://kharcha-hisaab.vercel.app within a couple of minutes.
+- **Push to any other branch, or open a pull request:** Vercel builds a separate preview URL to check changes before merging.
+- **Manual deploy without GitHub:** `npx vercel deploy --prod` from the project folder.
 
 ---
 
