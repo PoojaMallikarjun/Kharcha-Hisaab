@@ -2,6 +2,8 @@
 
 Upload a bank statement and see where the money went, sorted into categories. Stage 1 is the **guest experience**: everything runs in the browser and no file is uploaded anywhere.
 
+Full feature guide for this stage: **[docs/STAGE-1.md](docs/STAGE-1.md)**.
+
 ## Run it
 
 ```sh
