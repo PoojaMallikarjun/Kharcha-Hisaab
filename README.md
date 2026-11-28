@@ -1,10 +1,10 @@
 # Kharcha: expense tracker for Indian bank statements
 
-Upload a bank statement and see where the money went, sorted into categories. Stage 1 is the **guest experience**: everything runs in the browser and no file is uploaded anywhere.
+Upload a bank statement and see where the money went, sorted into categories. No sign-up: everything runs in the browser and no file is uploaded anywhere.
 
 **Live:** https://kharcha-hisaab.vercel.app
 
-Full feature guide for this stage: **[docs/STAGE-1.md](docs/STAGE-1.md)**.
+Full feature guide: **[docs/GUIDE.md](docs/GUIDE.md)**.
 
 ## Run it
 
@@ -30,7 +30,7 @@ Pushing to `main` deploys to https://kharcha-hisaab.vercel.app automatically.
 
 Keyword rules for Indian merchants and narrations (UPI, NEFT, IMPS, ACH, POS, ATW…) are in `src/lib/categorize.ts`. When a user changes a category, it applies to the same merchant, and future imports follow it (`src/state/store.tsx`).
 
-## Where guest data lives
+## Where data lives
 
 - Transactions: `sessionStorage`. They survive a refresh and are cleared when the tab closes.
 - Learned categories, remembered column layouts and theme: `localStorage`. These hold no amounts.
@@ -43,7 +43,3 @@ src/lib/           categories, categorize, merchant, format, sample, storage
 src/state/         store (transactions, imports, learning)
 src/components/    Landing, Dashboard, Charts, TransactionList, Importer, ColumnMapper, CategoryPicker
 ```
-
-## Next stage
-
-Optional sign-in (Supabase free tier) to keep history across devices.

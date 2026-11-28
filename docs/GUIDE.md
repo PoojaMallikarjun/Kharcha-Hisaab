@@ -1,9 +1,8 @@
-# Kharcha: Stage 1, guest experience
+# Kharcha: feature guide
 
-Stage 1 lets anyone upload Indian bank statements and see their spending, sorted into categories, without signing up. Everything runs in the browser: no statement, password or amount is sent to a server.
+Kharcha lets anyone upload Indian bank statements and see their spending, sorted into categories, without signing up. Everything runs in the browser: no statement, password or amount is sent to a server.
 
-- **Status:** complete, deployed at https://kharcha-hisaab.vercel.app
-- **Next stage:** optional sign-in to keep history (see [What comes next](#what-comes-next))
+**Live:** https://kharcha-hisaab.vercel.app
 
 ---
 
@@ -21,7 +20,6 @@ Stage 1 lets anyone upload Indian bank statements and see their spending, sorted
 10. [Known limitations](#known-limitations)
 11. [Testing](#testing)
 12. [Technical overview](#technical-overview)
-13. [What comes next](#what-comes-next)
 
 ---
 
@@ -292,7 +290,7 @@ The seven merchants with the most money out in the period, with payment count, t
 - **Not yet tested end to end in a browser:** unlocking a password-protected PDF and reading a scanned PDF. The code paths exist and the shared parsing is tested, but no real locked or scanned statement has been run through the app yet.
 - **OCR** is English only and slow on long statements. Its accuracy depends on scan quality.
 - **Dates without a year** (some credit card statements) are not supported.
-- **Guest data is lost when the tab is closed.** This is by design for stage 1. Export to CSV to keep a copy.
+- **Guest data is lost when the tab is closed.** This is by design: nothing is kept after the session. Export to CSV to keep a copy.
 - **Fixed category list.** Custom categories, renaming and budgets aren't available yet.
 - **Category fixes can't be reset from the app** yet; clearing the browser's site data resets them.
 - **Money out includes everything that left the account**, including transfers to your own accounts, investments and credit card bill payments. Uploading both a bank statement and the credit card statement it pays will count those spends twice.
@@ -374,15 +372,3 @@ src/
 ### Adding a merchant rule
 
 Add the keyword to the right category in `src/lib/categorize.ts`. Put specific names above general ones, because the first match wins. Then add a case to the categories test in `src/lib/parse.test.ts`.
-
----
-
-## What comes next
-
-**Stage 2: optional sign-in and history** (planned)
-
-- Sign in with email or Google using Supabase's free tier.
-- Signed-in users keep their transactions, category fixes and saved layouts across visits and devices.
-- Row-level security, so each user can only read their own data.
-- Guests keep exactly the stage 1 experience. Signing in is offered only after they've seen their results.
-- An option to move the current guest session into the new account.
